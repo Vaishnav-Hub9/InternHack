@@ -29,9 +29,7 @@ export class LatexChatController {
 
       const response = await this.chatService.chat(result.data, req.user.id);
 
-      await prisma.usageLog.create({
-        data: { userId: req.user.id, action: "GENERATE_RESUME" as UsageAction },
-      });
+
 
       res.json(response);
     } catch (err) {
@@ -64,9 +62,7 @@ export class LatexChatController {
         req.user.id,
       );
 
-      await prisma.usageLog.create({
-        data: { userId: req.user.id, action: "GENERATE_RESUME" as UsageAction },
-      });
+
 
       res.json(response);
     } catch (err) {
