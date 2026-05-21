@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 
 import { InterviewProgressService } from "./interview-progress.service.js";
+import { updateInterviewProgressSchema } from "./interview-progress.validation.js";
 
 export class InterviewProgressController {
   constructor(
@@ -32,13 +33,15 @@ export class InterviewProgressController {
     try {
       const studentId = req.user!.id;
 
-      const { questionId, action } = req.body;
-
-      if (!questionId || !action) {
+      const validation = updateInterviewProgressSchema.safeParse(req.body);
+      if (!validation.success) {
         return res.status(400).json({
-          message: "questionId and action are required",
+          message: "Validation failed",
+          errors: validation.error.flatten(),
         });
       }
+
+      const { questionId, action } = validation.data;
 
       const updatedProgress =
         await this.interviewProgressService.updateProgress(
